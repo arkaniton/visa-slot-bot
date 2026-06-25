@@ -5,36 +5,38 @@
 ![aiogram](https://img.shields.io/badge/aiogram-3.x-blue.svg)
 ![Status](https://img.shields.io/badge/status-active-brightgreen.svg)
 
-Telegram bot for monitoring Schengen visa appointment slots at VFS Global. Automatically polls the booking portal every 30–60 seconds, bypasses anti-bot protections using rotating proxies, and notifies users the moment a slot opens.
+Telegram-бот для мониторинга свободных слотов записи на шенгенскую визу в VFS Global.
+Автоматически опрашивает портал записи каждые 30–60 секунд, обходит анти-бот защиту через
+ротацию прокси и уведомляет пользователя в момент появления слота.
 
 ---
 
-## Features
+## Возможности
 
-- **Real-time slot monitoring** — polls VFS Global every 30–60 seconds with randomised intervals to avoid detection
-- **Anti-bot bypass** — rotates residential proxies, randomises User-Agent headers, and uses Playwright for full browser emulation
-- **Multi-country support** — configurable for any Schengen country and VFS service centre
-- **PostgreSQL queue** — stores found slots and delivery state; prevents duplicate notifications
-- **User subscriptions** — users pick country, visa type, and preferred date range via inline keyboard
-- **Admin panel** — broadcast messages, view stats, pause/resume monitoring
-- **Fault tolerance** — automatic retry on network errors; dead proxy detection and removal
+- **Мониторинг слотов в реальном времени** — опрос VFS Global каждые 30–60 секунд со случайными интервалами, чтобы избежать детекта
+- **Обход анти-бот защиты** — ротация резидентных прокси, рандомизация User-Agent и полная эмуляция браузера через Playwright
+- **Поддержка нескольких стран** — настраивается под любую страну Шенгена и сервисный центр VFS
+- **Очередь в PostgreSQL** — хранит найденные слоты и статус доставки; исключает повторные уведомления
+- **Подписки пользователей** — выбор страны, типа визы и диапазона дат через inline-клавиатуру
+- **Админ-панель** — рассылки, статистика, пауза/возобновление мониторинга
+- **Отказоустойчивость** — автоматический повтор при сетевых ошибках; детект и удаление «мёртвых» прокси
 
 ---
 
-## Tech Stack
+## Стек
 
-| Layer | Technology |
+| Слой | Технология |
 |-------|-----------|
 | Bot framework | [aiogram 3](https://docs.aiogram.dev/) |
-| Browser automation | [Playwright](https://playwright.dev/python/) |
-| Task scheduler | [APScheduler](https://apscheduler.readthedocs.io/) |
-| Database | PostgreSQL + psycopg2 |
-| Config | python-dotenv |
-| Proxy rotation | Custom `ProxyPool` (see `core/proxy.py`) |
+| Автоматизация браузера | [Playwright](https://playwright.dev/python/) |
+| Планировщик задач | [APScheduler](https://apscheduler.readthedocs.io/) |
+| База данных | PostgreSQL + psycopg2 |
+| Конфигурация | python-dotenv |
+| Ротация прокси | собственный `ProxyPool` (см. `core/proxy.py`) |
 
 ---
 
-## Architecture
+## Архитектура
 
 ```
 ┌─────────────────────────────────────────────────────┐
@@ -71,16 +73,16 @@ Telegram bot for monitoring Schengen visa appointment slots at VFS Global. Autom
 
 ---
 
-## Setup
+## Установка
 
-### Prerequisites
+### Требования
 
 - Python 3.11+
 - PostgreSQL 14+
-- A Telegram bot token from [@BotFather](https://t.me/BotFather)
-- Residential proxies (HTTP/SOCKS5)
+- Токен Telegram-бота от [@BotFather](https://t.me/BotFather)
+- Резидентные прокси (HTTP/SOCKS5)
 
-### Installation
+### Установка зависимостей
 
 ```bash
 git clone https://github.com/arkaniton/visa-slot-bot.git
@@ -93,27 +95,27 @@ pip install -r requirements.txt
 playwright install chromium
 ```
 
-### Configuration
+### Конфигурация
 
-Copy `.env.example` to `.env` and fill in your values:
+Скопируйте `.env.example` в `.env` и заполните значения:
 
 ```bash
 cp .env.example .env
 ```
 
-| Variable | Description |
+| Переменная | Описание |
 |----------|-------------|
-| `BOT_TOKEN` | Telegram bot token from BotFather |
-| `DB_URL` | PostgreSQL connection string |
-| `PROXY_LIST` | Comma-separated proxy URLs (`http://user:pass@host:port`) |
+| `BOT_TOKEN` | токен Telegram-бота от BotFather |
+| `DB_URL` | строка подключения к PostgreSQL |
+| `PROXY_LIST` | список прокси через запятую (`http://user:pass@host:port`) |
 
-### Database
+### База данных
 
 ```bash
 psql $DB_URL -f schema.sql
 ```
 
-### Run
+### Запуск
 
 ```bash
 python main.py
@@ -121,12 +123,12 @@ python main.py
 
 ---
 
-## Environment Variables
+## Переменные окружения
 
-See `.env.example` for all required and optional configuration options.
+Все обязательные и опциональные параметры — в `.env.example`.
 
 ---
 
-## License
+## Лицензия
 
-MIT — see [LICENSE](LICENSE)
+MIT — см. [LICENSE](LICENSE)
